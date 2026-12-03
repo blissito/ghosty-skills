@@ -92,6 +92,9 @@ curl -s "$B/bundle" -H "Authorization: Bearer $GHOSTY_AGENT_TOKEN" > agent.json
 ## PUT /avatar
 Raw image (`content-type: image/png|jpeg|webp`, ≤ 10 MB) or `{ "url": "https://…" }`. Stored at `img.ghosty.studio`, and written to every Teams where the agent is active. → `{ avatar, workspaces[] }`. Not with a `gat_` token.
 
+## Photos in pages (`/i/{width}/{key}`)
+Any photo at `img.ghosty.studio/<key>` (JPEG/PNG/WebP) is served resized at `https://www.ghosty.studio/i/{320|640|1280}/<key>`: WebP at that width, never larger than the original, `302` to the cached copy. In a page use `src=".../i/640/<key>"` + `srcset` with the three widths, `sizes`, `width`/`height`, `loading="lazy"`; the original only in a full-size viewer. Other widths → `400`. Not for WhatsApp (it does not follow redirects): there use the original link.
+
 ## DELETE /
 Deletes the agent and its machines. Owner only (`403` for an editor or a `gat_` token); `409` if a workspace has it active (the message names it). `?fromWorkspace=1` turns it off in every Teams first, then deletes (owner or Ghosty staff). → `{ deleted: id, unbound?: [slug] }`.
 
