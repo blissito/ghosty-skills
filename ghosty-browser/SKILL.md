@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs curl or Node 18+, network access to https://www.ghosty.studio, and Chrome with the Ghosty extension signed in to ghosty.studio
 metadata:
   author: ghosty-studio
-  version: "1.10"
+  version: "1.11"
 ---
 
 # Use the person's Chrome through Ghosty
@@ -119,7 +119,9 @@ OpenAPI: https://www.ghosty.studio/openapi.yaml (tag *Navegador*).
   returns a `tabId`; pass it to every call of that task (say, YouTube and TikTok, or two subagents
   sharing one MCP process). Answers start with `[tab N]`.
 - **Uploads**: `read_page` ends with "Subir archivos" listing every `<input type=file>` (also the
-  HIDDEN ones behind a button) with a `ref`; pass it as `target` to `file_upload` with absolute paths.
+  HIDDEN ones behind a button) with a `ref`; pass it as `target` to `file_upload` with absolute paths. If the file is NOT on the person's computer
+  (it lives in your cloud box or storage), pass its https link in `url` (+ optional `name`, e.g. `video.mp4`):
+  the extension downloads it (≤500 MB, public https only, no cookies) and fills the input. Never mix paths and links.
 - **Accounts/channels**: switch with the page's own account picker (avatar → "Switch account"; on
   Google also `?authuser=N` or accounts.google.com/AccountChooser). Never type passwords.
 - **Dialogs**: if an action opens one, the answer starts with `⚠️ Apareció un diálogo: «…» —
