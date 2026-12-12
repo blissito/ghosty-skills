@@ -5,7 +5,7 @@ license: MIT
 compatibility: Needs curl or Node 18+, network access to https://www.ghosty.studio, and Chrome with the Ghosty extension signed in to ghosty.studio
 metadata:
   author: ghosty-studio
-  version: "1.9"
+  version: "1.10"
 ---
 
 # Use the person's Chrome through Ghosty
@@ -135,6 +135,10 @@ OpenAPI: https://www.ghosty.studio/openapi.yaml (tag *Navegador*).
 - `status` returns `build` (hash of the running code) and `capabilities`: check them after the user
   reloads the extension. `sessions` in `capabilities` = one tab per agent (older builds share one tab). `sessionEnd` = the tab
   closes when the agent exits; `batch` = `batch` is available (older builds: call tools one by one).
+  `channel` says `tienda` (Chrome Web Store) or `desarrollo` (unpacked), and `tools` lists the tool names
+  the extension exposes right now. If that list changes (switching builds, a reload with new tools),
+  browser-mcp ≥ 0.3.7 sends `notifications/tools/list_changed` and the client refreshes `tools/list`
+  without restarting.
 - **`type` clears the field first** (rich editors too); `clear: false` appends. If the field ended
   up different, the answer warns with ⚠️ — check it.
 - **Tag/chip fields** (YouTube, TikTok): `type` with `slowly: true` and comma-separated text; the
