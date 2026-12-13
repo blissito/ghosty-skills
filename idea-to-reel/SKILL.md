@@ -1,0 +1,156 @@
+---
+name: idea-to-reel
+description: Turn one sentence into a finished vertical reel (1080x1920, voice, word-by-word captions, sound effects, music, optional 3D scenes) where your coding agent writes the script, the HTML scenes and the Blender scene.py, and the Ghosty cloud does the heavy rendering through the `ghosty video` CLI. Use when the user asks for a reel, a short, a TikTok, a vertical video or "un video con IA", or mentions ghosty video or the Ghosty video hackathon.
+license: MIT
+compatibility: Node 22+ and the Ghosty CLI (npm i -g @ghostystudio/cli@latest). A Ghosty Studio account with video rendering enabled. No ffmpeg, Chrome, Blender or GPU needed on the machine.
+metadata:
+  author: ghosty-studio
+  version: "1.0"
+---
+
+# De una frase a un reel (render en la nube de Ghosty)
+
+La persona escribe una frase («hazme un reel de por qué los rayos van en zigzag») y recibe **el video**
+(1080×1920, voz, subtítulos, efectos y música), **la portada** y **el texto del post**. Tú (su agente de
+código) escribes el guion, el HTML de las escenas y, si hay 3D, el `scene.py`. Todo lo pesado corre en la
+nube de Ghosty con `ghosty video`. Nada se publica sin la persona.
+
+> **Regla del carril.** Todo lo que no sea escribir archivos pasa por `ghosty video`. No uses
+> `npx hyperframes render`, ffmpeg ni Blender local, ni armes otro camino si un comando falla: lee su
+> mensaje, corrige y repite. Siempre con `--json` si vas a leer el resultado.
+
+`$SK` es la carpeta de esta skill (donde está este SKILL.md). Los comandos se corren **dentro de la carpeta
+del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
+
+- `ref/guion.md`: historia, reglas de guion, texto dictado y duración (pasos 2 y 3)
+- `ref/estilo.md`: estilos, reglas visuales, colocación, zonas seguras, cortinillas (paso 5)
+- `ref/voz.md`: voces, velocidad, subtítulos, música y mezcla (pasos 4, 6 y 7)
+- `ref/3d.md`: escenas 3D con `scene.py` (Blender 5.3) y texto 3D legible
+
+## Cómo se usa `ghosty video` (léelo una vez)
+
+| Comando | Qué hace | Consume |
+|---|---|---|
+| `ghosty video doctor` | sesión, acceso, cuota y comprobaciones del proyecto | nada |
+| `ghosty video voice` | `voice/voz.wav`, `voice/voz.json` y `score.gen.js` desde `STORY.md` | frases de voz |
+| `ghosty video frames . 0,4.2,9.8` | PNG de esos segundos en `frames/` con la comprobación de colocación y cortinillas (≈10 s) | nada |
+| `ghosty video preview . 3` | los primeros 3 s con voz y música → `renders/arranque.mp4` | 1 vista previa |
+| `ghosty video farm 3d/intro scene.py --from 1 --to 150` | escena 3D → `renders/intro.mp4` | cuadros 3D |
+| `ghosty video render . "qué es"` | el video final con la mezcla de la casa → `renders/final.mp4` | 1 video final |
+| `ghosty video wait <jobId>` · `resume` · `status <jobId>` · `cancel <jobId>` | seguir, retomar, ver o cancelar un trabajo | nada |
+| `ghosty video quota` · `ls` | lo que queda del proyecto · los trabajos | nada |
+
+- **Cada comando regresa en menos de 100 s.** Si el trabajo sigue, sale con código **75** y dice
+  `Sigue: ghosty video wait <id>`: corre ese comando (las veces que haga falta). Nunca uses `sleep` ni un bucle propio.
+- **Códigos de salida**: `0` listo · `2` uso · `3` sin sesión (`ghosty login`) · `10` el proyecto no pasa las
+  comprobaciones (corrige y repite) · `11` los cuadros no pasan o cambió el proyecto (corre `frames`) · `12` cuota o
+  cuenta sin acceso (**avisa a la persona y detente**) · `13` el trabajo falló (no consumió; si es de la escena,
+  corrígela) · `14` cancelado · `15` el video salió pero la verificación encontró problemas · `75` sigue corriendo.
+- **`--dry-run`** en `frames`, `preview`, `render`, `farm` y `voice` dice qué subiría y qué consumiría, sin gastar.
+- Repetir el mismo comando sin cambiar el proyecto **no lanza otro trabajo** (devuelve el mismo); `--force` sí.
+- Un trabajo fallido o cancelado **no consume cuota**. La cuota es por proyecto de reel (una carpeta = un proyecto).
+- Sesión sin persona enfrente: `ghosty login --no-wait --json` te da una liga y un código; pásaselos a la persona y
+  sigue con `ghosty login --wait`.
+
+## Avisos a la persona (siempre)
+
+- Al cerrar cada etapa, **un renglón** sin que te pregunten: «Voz lista», «3D enviado», «Cuadros listos»,
+  «Arranque renderizando», «Video final renderizando». El campo `notice` del JSON te sugiere el texto.
+- Si una etapa pasa de 5 min, otro renglón con qué estás haciendo.
+
+## Las 3 aprobaciones
+
+1. **Guion** (paso 3): `STORY.md` + `FUENTES.md`. Sin el sí no hay voz, HTML, cuadros ni render. Con el sí, agrega
+   arriba `Aprobado por la persona: <fecha> «<lo que respondió, literal>»` (`ghosty video` lo exige).
+2. **Arranque** (paso 5): antes de pedirla, revisa tú los cuadros con la **lista del 10/10** y corrige. Luego manda:
+   «Esto es el arranque: los primeros 3 s con voz y música. La hoja son N cuadros del video completo. ¿Va así?»,
+   con `renders/arranque.mp4` y los PNG.
+3. **Video final** (paso 7): se enseña con su verificación. No se publica sin su sí.
+
+## Lista del 10/10 (en los cuadros, antes de las aprobaciones 2 y 3)
+
+- El protagonista grande (≥ 260 px de ancho) y separado de la orilla.
+- Contenido centrado en la zona segura; nada de media pantalla vacía.
+- Texto legible (≥ 80 px de alto si es 3D) y con contraste.
+- Cada cortinilla tapa las 4 esquinas (`frames` lo mide en su punto medio).
+- Cuadro 0 completo (es la miniatura), cada escena con un objeto concreto, nada tapado ni en las zonas de TikTok.
+
+## 0. Preparar
+
+```sh
+npm i -g @ghostystudio/cli@latest
+ghosty video init --yes --json     # deja esta skill en el repo y las reglas en AGENTS.md
+ghosty video doctor --json         # sesión, acceso y cuota; exit 3 = ghosty login, exit 12 = avisa y detente
+```
+
+## 1. La frase → carpeta del reel
+
+Crea `~/reels/<slug>/` copiando `$SK/templates/STORY.md`, `FUENTES.md`, `POST.md` y `templates/composition/`
+(`index.html` con GSAP y fuentes **locales** en `assets/`: nunca un CDN, el render no tiene internet). Elige el
+estilo con la persona (`$SK/templates/estilos/ESTILOS.md`, `ref/estilo.md`).
+
+## 2. Investigar con fuente
+
+Busca los datos en la web antes de escribir. Cada número o afirmación va con su fila en `FUENTES.md`. Lo que no
+tenga fuente no entra al guion. Nunca de memoria.
+
+## 3. Guion → **aprobación 1**
+
+`STORY.md` con las 3 líneas (abre · cierra · se lleva) y la tabla de beats (beat · tiempo `0–3 s` · lo que se ve ·
+frase literal en la última columna). Reglas en `ref/guion.md`. **30–60 s, 8–12 frases**, el dato más fuerte antes
+del segundo 3. Enseña `STORY.md` + `FUENTES.md` y espera el sí.
+
+## 4. Voz y tiempos
+
+`ghosty video voice` dice cada frase literal de la tabla en el segundo de su beat (voz de la casa, español de
+México) y escribe `voice/voz.wav`, `voice/voz.json` (inicio y fin reales de cada frase) y `score.gen.js`
+(`window.SCORE`: escenas, subtítulos y un cue por palabra `T["<beat>_<palabra>"]`, estimados a partir de la voz).
+Si avisa que una frase no cabe en su beat, recorta texto o alarga el beat y repite.
+
+## 5. Escenas, cuadros y arranque → **aprobación 2**
+
+Edita `index.html` (y `compositions/*.html`): una escena por beat con un **objeto concreto** animado, el
+protagonista con `data-role="hero"`, el fondo con `data-role="bg"` y cada cortinilla con
+`data-role="wipe" data-wipe-at="<segundo de su mitad>"` (`ref/estilo.md`). Assets en `assets/` **plano**.
+La línea de tiempo es GSAP en pausa registrada en `window.__timelines` (contrato de HyperFrames); nada de
+`Math.random()`, relojes ni `repeat: -1`.
+
+```sh
+ghosty video frames . 0,<t1>,<t2>,… --json   # mira los PNG de frames/ y frames/cortinillas/
+ghosty video preview . 3 --json              # renders/arranque.mp4
+```
+
+`frames` falla (exit 11) con una franja magenta (algo tapado o en zona de TikTok; el texto rojo dice qué) o cian
+(cortinilla que no cubre). Pide un cuadro de cada escena y de cada momento en que algo entra. `preview` y `render`
+exigen el último ✓ de `frames` sobre el proyecto tal como está. Revisa la lista del 10/10 y pide la aprobación 2.
+
+## 6. Música y efectos
+
+Música instrumental con licencia (CC BY con crédito, o propia) en `music/bed.mp3`; efectos en `sfx/`. Cama calma,
+un efecto por animación, sin repetir el mismo dos veces seguidas (`ref/voz.md`). La cama **nunca** va como
+`<audio>` en el HTML: la mezcla la hace el render.
+
+## 7. Render y verificación → **aprobación 3**
+
+```sh
+ghosty video render . "<qué es>" --sfx sfx/pop.mp3@1.2 --sfx sfx/whoosh.mp3@4.5 --json
+```
+
+Toma solos `voice/voz.wav` y `music/bed.mp3` (o `--voice archivo@segundo`, `--bed archivo@segundo`). Mezcla con los
+niveles de la casa y verifica el archivo (cuadro 0, negros, duración, volumen). Exit 15 = `verify.problems` trae
+qué corregir: corrige y renderiza otra vez. Entrega `renders/final.mp4`.
+
+3D en cualquier paso: `ghosty video farm <carpeta> scene.py --from <desde> --to <hasta> [--fps 30]` (`ref/3d.md`);
+el MP4 que baja va a `assets/` y entra a la composición como `<video>`.
+
+## 8. Portada y texto del post
+
+La portada es un cuadro: `ghosty video frames . <segundo>` y entregas ese PNG. Llena `POST.md` (Reels/TikTok y
+YouTube) con las fuentes y el crédito de la música.
+
+## Lo que no se hace
+
+- Publicar sin el sí de la persona, o sin el crédito de la música CC BY.
+- Inventar datos o citar fuentes que no se leyeron.
+- Copiar la marca, personajes o el look de otro creador; el reel es de quien lo pide.
+- Renderizar, mezclar o instalar fuera de `ghosty video`.
