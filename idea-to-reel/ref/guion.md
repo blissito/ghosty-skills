@@ -23,7 +23,14 @@ completa; no es un demo de efectos.
 - **Clímax en el orden real** del proceso (p. ej. pago → «cerró una venta»).
 - **Nunca cerrar contra la marca.**
 - **CTA con verbo, URL y fecha** si aplica; por defecto «Crea tu propio Agente de IA en ghosty.studio».
-- **Duración: 30–60 s**, 8–12 frases, ≥ 3 escenas; el dato más fuerte antes del segundo 3.
+- **Duración: 30–60 s**, ≥ 3 escenas y **máximo 6 beats en 30 s (8 en 45, 10 en 60)**; el dato más fuerte
+  antes del segundo 3. Cada beat lleva «armado hasta» (entra su último elemento) y «quieta hasta» (entra su
+  cortinilla): **≥ 2.5 s entre los dos**. Si no cabe, se recorta texto o beats, nunca el tiempo de lectura.
+- **Cada escena con un objeto concreto protagonista**, grande; ninguna escena casi vacía.
+- **URLs en la voz:** se escriben como se dicen («formmy punto app») o se evitan («en su propia dirección»);
+  la URL completa va sólo en pantalla.
+- **Voz `em_santa` es-419** siempre; otra sólo si la persona la pide, con la línea
+  `Voz pedida por la persona: <lo que dijo>` en STORY.md (sin ella `ghosty video` la rechaza).
 
 ## Diálogo dictado o texto literal
 

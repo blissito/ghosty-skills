@@ -4,7 +4,10 @@
 
 - Español: voz de la casa **`em_santa` en `es-419`** (español de México), velocidad natural (≈3.2 palabras/s):
   cuenta las palabras de cada frase contra los segundos de su beat.
-- Voces: español `em_santa` (casa), `em_alex`, `ef_dora`. Otra voz por beat: columna «Voz» en la tabla de `STORY.md`.
+- Voces: español `em_santa` (casa, por default siempre), `em_alex`, `ef_dora`. Otra voz sólo si la persona la pide:
+  columna «Voz» en la tabla de `STORY.md` y la línea `Voz pedida por la persona: …`.
+- **URLs**: en la frase hablada se escriben como se dicen («formmy punto app») o se evitan; la URL completa va
+  sólo en pantalla.
 - `ghosty video voice` dice cada frase literal de la tabla de `STORY.md` y la pone en el segundo de su beat en
   `voice/voz.wav`, con los tiempos reales en `voice/voz.json` y el `score.gen.js` estimado. Avisa si una frase no
   cabe en su beat: se recorta texto o se alarga el beat.

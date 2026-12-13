@@ -39,9 +39,16 @@ mitad de abajo vacía ni todo apretado arriba.
 
 ## Escenas que se ven y cortinillas
 
-- Cada escena queda **completa y quieta ≥ 2.5 s** antes de su cortinilla. SFX en cada animación.
+- Cada escena queda **completa y quieta ≥ 2.5 s** después de que entra su último elemento, antes de su
+  cortinilla (y la última, antes del final). SFX en cada animación. **`frames` lo mide** en la línea de tiempo de
+  GSAP (`window.__timelines`): «armado» = el último tween de la escena que termina antes de la cortinilla. No
+  cuentan el fondo (`data-role="bg"`), la mascota (`#gh-layer`, `data-role="ghosty"`), el karaoke (`#kara`,
+  `.cap`, `data-role="captions"`), los bucles de vida (`repeat`) ni derivas de más de 4 s.
 - **Cortinilla de 0.6–0.9 s** con mecánica de la piel (rebanadas sesgadas con `back.out`, máscara
   tipográfica, zoom-punch, glitch de slices) y un glifo enorme que sella el corte. Nunca corte seco ni crossfade.
+- **El glifo es el logo de la marca del reel** (sin repintar) **o el objeto protagonista de la escena que
+  entra**, nunca la mascota si ya sale en las escenas. La plantilla ya trae la cortinilla con el logo
+  (`assets/avatar.png`) y `data-wipe-at="score"` (sus tiempos salen de `score.gen.js`).
 - **Tapa las 4 esquinas.** Marca el elemento que tapa con `data-role="wipe"` y el segundo de su mitad con
   `data-wipe-at="7.45"` (si el tiempo sale del score en JS, pásalo con `ghosty video frames … --wipes 7.45,15.2`).
   `frames` saca un cuadro en cada mitad (`frames/cortinillas/`) y falla con franja cian si una esquina queda al

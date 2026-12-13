@@ -19,6 +19,12 @@ nube de Ghosty con `ghosty video`. Nada se publica sin la persona.
 > `npx hyperframes render`, ffmpeg ni Blender local, ni armes otro camino si un comando falla: lee su
 > mensaje, corrige y repite. Siempre con `--json` si vas a leer el resultado.
 
+> **⏱ Tiempo de lectura (la regla que más se rompe):** cada escena queda **completa y quieta ≥ 2.5 s** después
+> de que entra su último elemento, antes de su cortinilla (y la última, antes del final). La cortinilla dura
+> 0.6–0.9 s. Si el guion no cabe, se recortan texto o beats, **nunca** el tiempo de lectura. Por eso: máximo
+> **6 beats en 30 s** (8 en 45, 10 en 60). `ghosty video frames` lo mide en la línea de tiempo y sin ✓ no hay
+> `preview` ni `render` («Escena N: sólo X s quieta antes de la cortinilla (mínimo 2.5)»).
+
 `$SK` es la carpeta de esta skill (donde está este SKILL.md). Los comandos se corren **dentro de la carpeta
 del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 
@@ -72,7 +78,11 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 - El protagonista grande (≥ 260 px de ancho) y separado de la orilla.
 - Contenido centrado en la zona segura; nada de media pantalla vacía.
 - Texto legible (≥ 80 px de alto si es 3D) y con contraste.
-- Cada cortinilla tapa las 4 esquinas (`frames` lo mide en su punto medio).
+- Cada cortinilla tapa las 4 esquinas (`frames` lo mide en su punto medio) y cada escena queda quieta ≥ 2.5 s
+  antes de ella (también lo mide).
+- El glifo que sella la cortinilla es el logo de la marca del reel o el objeto protagonista de la escena que entra;
+  nunca la mascota si ya sale en las escenas.
+- Ninguna escena casi vacía: cada una tiene su objeto concreto protagonista, grande.
 - Cuadro 0 completo (es la miniatura), cada escena con un objeto concreto, nada tapado ni en las zonas de TikTok.
 
 ## 0. Preparar
@@ -97,8 +107,11 @@ tenga fuente no entra al guion. Nunca de memoria.
 ## 3. Guion → **aprobación 1**
 
 `STORY.md` con las 3 líneas (abre · cierra · se lleva) y la tabla de beats (beat · tiempo `0–3 s` · lo que se ve ·
-frase literal en la última columna). Reglas en `ref/guion.md`. **30–60 s, 8–12 frases**, el dato más fuerte antes
-del segundo 3. Enseña `STORY.md` + `FUENTES.md` y espera el sí.
+«armado hasta» · «quieta hasta» · frase literal en la última columna). Reglas en `ref/guion.md`. **30–60 s, máximo
+6 beats en 30 s (8 en 45, 10 en 60)**, ≥ 2.5 s entre «armado hasta» y «quieta hasta», el dato más fuerte antes del
+segundo 3. Voz `em_santa` es-419 salvo que la persona pida otra (`Voz pedida por la persona: …`). En la frase
+hablada las URLs se escriben como se dicen («formmy punto app») o se evitan; la URL completa va sólo en pantalla.
+Enseña `STORY.md` + `FUENTES.md` y espera el sí.
 
 ## 4. Voz y tiempos
 
@@ -120,8 +133,8 @@ ghosty video frames . 0,<t1>,<t2>,… --json   # mira los PNG de frames/ y frame
 ghosty video preview . 3 --json              # renders/arranque.mp4
 ```
 
-`frames` falla (exit 11) con una franja magenta (algo tapado o en zona de TikTok; el texto rojo dice qué) o cian
-(cortinilla que no cubre). Pide un cuadro de cada escena y de cada momento en que algo entra. `preview` y `render`
+`frames` falla (exit 11) con una franja magenta (algo tapado o en zona de TikTok; el texto rojo dice qué), cian
+(cortinilla que no cubre) o «tiempo de lectura» (escena quieta < 2.5 s antes de su cortinilla). Pide un cuadro de cada escena y de cada momento en que algo entra. `preview` y `render`
 exigen el último ✓ de `frames` sobre el proyecto tal como está. Revisa la lista del 10/10 y pide la aprobación 2.
 
 ## 6. Música y efectos
