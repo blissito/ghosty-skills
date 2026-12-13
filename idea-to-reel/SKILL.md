@@ -1,6 +1,6 @@
 ---
 name: idea-to-reel
-description: Turn one sentence into a finished vertical reel (1080x1920, voice, word-by-word captions, sound effects, music, optional 3D scenes) where your coding agent writes the script, the HTML scenes and the Blender scene.py, and the Ghosty cloud does the heavy rendering through the `ghosty video` CLI. Use when the user asks for a reel, a short, a TikTok, a vertical video or "un video con IA", or mentions ghosty video or the Ghosty video hackathon.
+description: Turn one sentence into a finished vertical reel (1080x1920, voice, word-by-word captions, sound effects, music, optional 3D scenes) where your coding agent writes the script, the HTML scenes and the Blender scene.py, and the Ghosty cloud does the heavy rendering through the `ghosty video` CLI. Use when the user asks for a reel, a short, a TikTok, a vertical video or "un video con IA", or a chart that races over time (a brand's sales or users by year, a historical ranking, GDP, exchange rate), or mentions ghosty video or the Ghosty video hackathon.
 license: MIT
 compatibility: Node 22+ and the Ghosty CLI (npm i -g @ghostystudio/cli@latest). A Ghosty Studio account with video rendering enabled. No ffmpeg, Chrome, Blender or GPU needed on the machine.
 metadata:
@@ -32,6 +32,8 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 - `ref/estilo.md`: estilos, reglas visuales, colocación, zonas seguras, cortinillas (paso 5)
 - `ref/voz.md`: voces, velocidad, subtítulos, música y mezcla (pasos 4, 6 y 7)
 - `ref/3d.md`: escenas 3D con `scene.py` (Blender 5.3) y texto 3D legible
+- `ref/datos.md`: **carrera de datos** (line/bar chart race: ventas, usuarios, PIB o rankings que corren en el
+  tiempo) con `templates/datos/`. Sólo datos reales con fuente en pantalla; sin datos verificables, díselo a la persona
 
 ## Cómo se usa `ghosty video` (léelo una vez)
 
