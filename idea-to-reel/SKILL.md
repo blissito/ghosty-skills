@@ -39,6 +39,7 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 
 | Comando | Qué hace | Consume |
 |---|---|---|
+| `ghosty video new <carpeta>` | la carpeta del reel lista para editar; nunca sobrescribe (`--no-ghosty` si no es contenido de Ghosty) | nada |
 | `ghosty video doctor` | sesión, acceso, cuota y comprobaciones del proyecto | nada |
 | `ghosty video voice` | `voice/voz.wav`, `voice/voz.json` y `score.gen.js` desde `STORY.md` | frases de voz |
 | `ghosty video frames . 0,4.2,9.8` | PNG de esos segundos en `frames/` con la comprobación de colocación y cortinillas (≈10 s) | nada |
@@ -97,8 +98,8 @@ ghosty video doctor --json         # sesión, acceso y cuota; exit 3 = ghosty lo
 
 ## 1. La frase → carpeta del reel
 
-Crea `~/reels/<slug>/` copiando `$SK/templates/STORY.md`, `FUENTES.md`, `POST.md` y `templates/composition/`
-(`index.html` con GSAP y fuentes **locales** en `assets/`: nunca un CDN, el render no tiene internet). Elige el
+`ghosty video new ~/reels/<slug>` deja `STORY.md`, `FUENTES.md`, `POST.md`, la composición y la capa de Ghosty
+montada; para otra marca agrega `--no-ghosty` (`index.html` con GSAP y fuentes **locales** en `assets/`: nunca un CDN, el render no tiene internet). Elige el
 estilo con la persona (`$SK/templates/estilos/ESTILOS.md`, `ref/estilo.md`).
 
 ## 2. Investigar con fuente
@@ -136,7 +137,8 @@ ghosty video preview . 3 --json              # renders/arranque.mp4
 ```
 
 `frames` falla (exit 11) con una franja magenta (algo tapado o en zona de TikTok; el texto rojo dice qué), cian
-(cortinilla que no cubre) o «tiempo de lectura» (escena quieta < 2.5 s antes de su cortinilla). Pide un cuadro de cada escena y de cada momento en que algo entra. `preview` y `render`
+(cortinilla que no cubre) o «tiempo de lectura» (escena quieta < 2.5 s antes de su cortinilla). En `--json`, `reasons` trae el motivo de cada cuadro.
+Corrige y repite los mismos segundos con `ghosty video frames . --last`. Pide un cuadro de cada escena y de cada momento en que algo entra. `preview` y `render`
 exigen el último ✓ de `frames` sobre el proyecto tal como está. Revisa la lista del 10/10 y pide la aprobación 2.
 
 ## 6. Música y efectos
@@ -151,6 +153,7 @@ un efecto por animación, sin repetir el mismo dos veces seguidas (`ref/voz.md`)
 ghosty video render . "<qué es>" --sfx sfx/pop.mp3@1.2 --sfx sfx/whoosh.mp3@4.5 --json
 ```
 
+Volumen de un efecto: `--sfx sfx/pop.mp3@1.2:-6dB`. Con muchos, `--sfx-file sfx/lista.txt` (uno por renglón).
 Toma solos `voice/voz.wav` y `music/bed.mp3` (o `--voice archivo@segundo`, `--bed archivo@segundo`). Mezcla con los
 niveles de la casa y verifica el archivo (cuadro 0, negros, duración, volumen). Exit 15 = `verify.problems` trae
 qué corregir: corrige y renderiza otra vez. Entrega `renders/final.mp4`.

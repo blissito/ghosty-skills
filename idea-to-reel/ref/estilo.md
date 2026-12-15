@@ -34,7 +34,8 @@ siempre. Composición distinta en cada reel.
 Marca al protagonista de cada escena con `data-role="hero"` y el fondo y la decoración con `data-role="bg"`.
 `ghosty video frames` falla con franja magenta y texto rojo si:
 cualquier elemento se cruza con el hero, Ghosty queda cortado por el borde, o algo cae en las zonas que tapa
-TikTok (y 0–240, y 1400–1920, x 930–1080 entre y 880–1400). Centra el contenido en la zona segura: ni la
+TikTok (y 0–240, y 1400–1920, x 930–1080 entre y 880–1400). Un cursor o anillo de toque que va a propósito
+sobre el hero lleva `data-role="overlay"` (hasta 25 % de su tamaño). Centra el contenido en la zona segura: ni la
 mitad de abajo vacía ni todo apretado arriba.
 
 ## Escenas que se ven y cortinillas
