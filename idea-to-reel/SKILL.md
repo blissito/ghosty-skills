@@ -47,6 +47,7 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 | `ghosty video farm 3d/intro scene.py --from 1 --to 150` | escena 3D → `renders/intro.mp4` | cuadros 3D |
 | `ghosty video render . "qué es"` | el video final con la mezcla de la casa → `renders/final.mp4` | 1 video final |
 | `ghosty video quick .` | atajo: renderiza un video ya armado, sin `STORY.md` ni comprobaciones → `renders/quick.mp4`. Para pruebas o videos que no nacieron con esta skill; un reel nuevo sigue el flujo completo | 1 video final |
+| `ghosty video render . "…" --light` | además del video, una copia de menos de 10 MB (`-ligero.mp4`) para WhatsApp o correo. De un archivo que ya existe: `ghosty video light final.mp4` |
 | `ghosty video wait <jobId>` · `resume` · `status <jobId>` · `cancel <jobId>` | seguir, retomar, ver o cancelar un trabajo | nada |
 | `ghosty video quota` · `ls` | lo que queda del proyecto · los trabajos | nada |
 
