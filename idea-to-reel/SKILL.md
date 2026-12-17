@@ -31,7 +31,8 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 - `ref/guion.md`: historia, reglas de guion, texto dictado y duración (pasos 2 y 3)
 - `ref/estilo.md`: estilos, reglas visuales, colocación, zonas seguras, cortinillas (paso 5)
 - `ref/voz.md`: voces, velocidad, subtítulos, música y mezcla (pasos 4, 6 y 7)
-- `ref/3d.md`: escenas 3D con `scene.py` (Blender 5.3) y texto 3D legible
+- `ref/3d.md`: escenas 3D con `scene.py` (Blender 5.3) y texto 3D legible, logo y sombras
+- `tools/parpadeo.py`: busca cuadros sueltos (parpadeos de un cuadro) en el video final
 - `ref/datos.md`: **carrera de datos** (line/bar chart race: ventas, usuarios, PIB o rankings que corren en el
   tiempo) con `templates/datos/`. Sólo datos reales con fuente en pantalla; sin datos verificables, díselo a la persona
 
