@@ -42,7 +42,12 @@ escribe tú el `score.gen.js` (sin la primera línea de comentario, para que `vo
 
 ## Música y efectos
 
-- Música **instrumental** con licencia clara (CC BY con crédito en `music/bed.credit.txt`, CC0 o propia) en
+- **Hazla a la medida:** `ghosty video music . --style <estilo> --hits 4.2,9.8`. Estilos: `warm` (voz que explica), `lofi` (muy de
+  fondo), `drive` (lanzamiento, tecnología), `cinematic` (historia, logo), `dark` (tensión), `playful` (humor). En `--hits` van
+  los 1 a 4 segundos que importan (revelación, logo), no todas las animaciones. Corre después de fijar la duración; si la
+  composición cambia de largo, córrelo otra vez. `--seed 2` da otra versión. No puedes oírla: entrega dos y que elija la persona.
+- O busca una ya hecha: `ghosty media search "cálida, sin voz" --kind music` y úsala con `--bed media:<id>@0`.
+- Si traes la tuya: **instrumental** con licencia clara (CC BY con crédito en `music/bed.credit.txt`, CC0 o propia) en
   `music/bed.mp3`, tan larga como el reel. Cama **calma** para voz que explica; nada de covers ni remixes.
 - Efectos (CC0 o propios) en `sfx/`. Un efecto por animación, nunca el mismo dos veces seguidas (`pop` / `pop-2`);
   con `back.out(s)` el golpe va en `1/(s+1)` del tween. Cada efecto va como `--sfx sfx/<archivo>@<segundo>`.

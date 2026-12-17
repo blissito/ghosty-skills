@@ -43,6 +43,7 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 | `ghosty video new <carpeta>` | la carpeta del reel lista para editar; nunca sobrescribe (`--no-ghosty` si no es contenido de Ghosty) | nada |
 | `ghosty video doctor` | sesión, acceso, cuota y comprobaciones del proyecto | nada |
 | `ghosty video voice` | `voice/voz.wav`, `voice/voz.json` y `score.gen.js` desde `STORY.md` | frases de voz |
+| `ghosty video music . --style warm --hits 4.2,9.8` | música instrumental original de la duración del reel → `music/bed.mp3` | nada |
 | `ghosty video frames . 0,4.2,9.8` | PNG de esos segundos en `frames/` con la comprobación de colocación y cortinillas (≈10 s) | nada |
 | `ghosty video preview . 3` | los primeros 3 s con voz y música → `renders/arranque.mp4` | 1 vista previa |
 | `ghosty video farm 3d/intro scene.py --from 1 --to 150` | escena 3D → `renders/intro.mp4` | cuadros 3D |
@@ -146,7 +147,8 @@ exigen el último ✓ de `frames` sobre el proyecto tal como está. Revisa la li
 
 ## 6. Música y efectos
 
-Música instrumental con licencia (CC BY con crédito, o propia) en `music/bed.mp3`; efectos en `sfx/`. Cama calma,
+Música instrumental en `music/bed.mp3`: lo más directo es `ghosty video music` (original, sin crédito ni cuota); también sirve una
+pista con licencia (CC BY con crédito). Efectos en `sfx/`. Cama calma,
 un efecto por animación, sin repetir el mismo dos veces seguidas (`ref/voz.md`). La cama **nunca** va como
 `<audio>` en el HTML: la mezcla la hace el render.
 
