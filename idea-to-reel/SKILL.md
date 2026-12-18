@@ -44,6 +44,7 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 | `ghosty video doctor` | sesión, acceso, cuota y comprobaciones del proyecto | nada |
 | `ghosty video voice` | `voice/voz.wav`, `voice/voz.json` y `score.gen.js` desde `STORY.md` | frases de voz |
 | `ghosty video music . --style warm --hits 4.2,9.8` | música instrumental original de la duración del reel → `music/bed.mp3` | nada |
+| `ghosty video catalog ls` · `catalog add <nombre> .` | piezas de la casa ya probadas en los tres formatos (cortinillas, entradas, fondos); `add` la deja en `updates/<nombre>@<versión>/` y fija esa versión en `updates.lock.json` | nada |
 | `ghosty video frames . 0,4.2,9.8` | PNG de esos segundos en `frames/` con la comprobación de colocación y cortinillas (≈10 s) | nada |
 | `ghosty video preview . 3` | los primeros 3 s con voz y música → `renders/arranque.mp4` | 1 vista previa |
 | `ghosty video farm 3d/intro scene.py --from 1 --to 150` | escena 3D → `renders/intro.mp4` | cuadros 3D |
