@@ -14,6 +14,13 @@ completa; no es un demo de efectos.
 5. **Reparto** (`Personaje | Voz | Preset | Nota`) si hay más de una voz (`ref/voz.md`).
 6. Con el sí: `Aprobado por la persona: <fecha> «<lo que respondió, literal>»` al inicio de una línea.
 
+## Acuerdos del video
+
+- Lleva `ACUERDOS.md` en la carpeta: una línea numerada por cada cosa que la persona aprobó, pidió o rechazó, con la fecha y sus palabras. Si
+  algo cambia, anota qué número sustituye. **Léelo antes de tocar escena, cámara, voz o montaje.**
+- **Mejorar no es rediseñar:** cambia sólo lo que se pidió. Para quitar o reemplazar algo acordado, pregunta antes, en una línea aparte.
+- Lo que propones y nadie ha confirmado va marcado «propuesto», nunca como acuerdo.
+
 ## Reglas de guion
 
 - **Abre con una pregunta directa al espectador sobre su situación real** (o con un objeto concreto en

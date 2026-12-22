@@ -33,6 +33,17 @@ porque adivina la palabra: usa uno que escriba lo que suena y revisa también la
 - **Nunca la misma voz en dos personajes**: reparto en `STORY.md` (`Personaje | Voz | Nota`).
 - **Ghosty no tiene voz ni boca**: habla con el rig (gestos), nunca «mueve la boca».
 
+### Plática de dos
+
+- **Sólo dos voces en todo el video**, y cada una suena igual de principio a fin: quienes platican son también quienes presentan y cierran.
+- **Se graba en UNA sola toma con un modelo multihablante**: todos los turnos en una petición, cada uno con su hablante y **el mismo texto de
+  estilo**. Frase por frase, cada una parece de otra persona. Luego se corta en los silencios, se empareja el volumen y cada turno va a su segundo.
+- `ghosty video voice` graba frase por frase, así que no sirve para esto: díselo a la persona. Si te da la toma, déjala montada en
+  `voice/voz.wav` (el render la usa sola) y escribe tú `score.gen.js`.
+- **La frase clave lleva intención**: al estilo común se le suma sólo en ese turno («seguro, baja el ritmo y remata el nombre»), y se graba
+  otra vez la plática entera con las mismas dos voces para sacar de ahí esa frase.
+- **La marca se escribe como suena** en el texto que se graba (en `lexicon.json` si usas `voice`); en pantalla va bien escrita.
+
 ## Karaoke
 
 Una sola línea a la vez, 72 px, partida en puntuación o pausas > 0.6 s; palabra actual en color, dichas en tinta,
@@ -51,6 +62,11 @@ escribe tú el `score.gen.js` (sin la primera línea de comentario, para que `vo
   `music/bed.mp3`, tan larga como el reel. Cama **calma** para voz que explica; nada de covers ni remixes.
 - Efectos (CC0 o propios) en `sfx/`. Un efecto por animación, nunca el mismo dos veces seguidas (`pop` / `pop-2`);
   con `back.out(s)` el golpe va en `1/(s+1)` del tween. Cada efecto va como `--sfx sfx/<archivo>@<segundo>`.
+- **Lo que cae en el contacto es el pico, no el inicio del archivo**: `@` = segundo del contacto − segundo del pico dentro del archivo. Mídelo;
+  un golpe con cola o un aire largo llega tarde si no lo restas.
+- **Jerarquía:** golpe principal fuerte, clics y entradas medios, aires y tics muy abajo (unos 10 dB menos que el golpe). En una serie de tics,
+  cambia un poco el volumen en cada uno.
+- **Nada tapa la voz:** un efecto fuerte no cae sobre una palabra; muévelo al hueco o bájalo (`:-6dB`). Si dudas entre música y voz, gana la voz.
 
 ## Mezcla y verificación
 

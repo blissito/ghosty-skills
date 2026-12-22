@@ -22,7 +22,7 @@ Problema, promesa, producto, funciones (una por escena), recompensa y cierre.
 5. **Una o dos tarjetas satélite** llegan después y se enciman en una orilla, nunca sobre el dato principal.
 6. **La luz sale de atrás de la tarjeta**, sobre fondo casi negro.
 7. **La mano señala desde abajo a la derecha**, se inclina al moverse y se quita al terminar: no debe tapar nombres ni cifras.
-8. **Tiempo para leer:** cada función queda quieta al menos 1.2 s, ya con sus datos completos. La que lleva más cifras, 1.5 s o más.
+8. **Tiempo para leer:** dentro de una misma escena, cada función queda quieta al menos 1.2 s ya con sus datos completos (1.5 s o más si lleva cifras). Antes de una cortinilla o del final siguen siendo 2.5 s.
 9. **La tarjeta anterior sale antes de que entre la siguiente** y el título nuevo pasa en ese hueco: si se cruzan, el título queda encima de la tarjeta.
 
 ## Resortes, no curvas
@@ -45,8 +45,8 @@ function spring(k, c, goal, kicks = [], dur = 30, H = 240) {
 
 - **Firme, no gelatina:** usa `c` entre `1.5 * Math.sqrt(k)` y `1.7 * Math.sqrt(k)`, que deja un rebote de 1 a 3 %. Por debajo de `1.2 * Math.sqrt(k)` una interfaz tiembla y se ve de juguete; eso queda para personajes.
 - **Aplastar y estirar, casi nada:** 2 o 3 % al llegar; si se nota, es demasiado.
-- **El clic empuja:** la tarjeta se ladea hacia donde se tocó, los elementos vecinos se mueven un poco después según su distancia y sale una onda corta de cuadritos.
-- **La mano persigue su destino** con su propio resorte y se encoge justo antes del clic.
+- **El clic empuja:** la tarjeta se ladea hacia donde se tocó, los elementos vecinos se mueven un poco después según su distancia y sale una onda corta (con una forma de la marca, si la tiene).
+- **El cursor es una manita lisa**, blanca con contorno oscuro; ni flecha ni pixelada. Vuela en una curva amplia, frena al llegar, deja una estela corta, y la punta del dedo cae exacta en el botón. Se encoge a ~84 % justo antes del clic.
 - **La cámara responde:** se acerca al dato mientras cambia y da un golpe leve en cada clic.
 - El rebote es para lo que llega. Las cifras y los textos ya puestos no rebotan.
 
@@ -57,10 +57,3 @@ function spring(k, c, goal, kicks = [], dur = 30, H = 240) {
 - Apaga una escena con `display: none`: con `visibility: hidden`, un hijo que tenga `visibility: visible` se sigue viendo.
 - Con `transform-style: preserve-3d`, un elemento inclinado tapa a la mano aunque vaya después en el HTML. La mano va en otra capa, fuera de la escena 3D.
 - Revisa cuadros de al menos 400 px de ancho, incluidos los de media transición. En una hoja más chica no se ven los recortes.
-
-## Transición: la cámara atraviesa el título
-- No tapes la pantalla con un objeto plano o quieto para esconder el corte: dos cuadros iguales seguidos ya se notan. La cámara cruza algo de la escena (el hueco de una letra, una ventana, un aro) y **la escena siguiente ya está viva detrás**, chiquita, desde antes de cruzar.
-- El zoom se siente parejo si cada cuadro multiplica la escala, no si le suma: `distancia = d0 / Math.exp(u ** 2.2 * Math.log(45))`, con `u` de 0 a 1 en unos 0.55 s. Con una curva normal, el cruce entero cae en un solo cuadro.
-- Texto HTML, piezas 3D y escena de atrás usan **la misma cámara**. La escena de atrás sigue creciendo durante el cruce y frena en unos 0.3 s; si se queda quieta, se ve pegada.
-- El objeto que se cruza se endereza hacia la cámara antes de llegar, y su hueco se centra en pantalla antes de la mitad del avance.
-- Antes de diseñarla, saca todos los cuadros seguidos de esa transición en la referencia. Antes de entregarla, haz lo mismo con la tuya.

@@ -29,6 +29,14 @@ siempre. Composición distinta en cada reel.
   rechaza `<script src="https://…">`, Google Fonts o cualquier `url(https://…)`: la caja de video no tiene CDN.
   La plantilla ya trae `assets/gsap.min.js`, Poppins 600/700 e Inter (variable) con su `@font-face`.
 
+## Adornos: pocos y con motivo
+
+- **Cada adorno viene de la marca o de la historia** (la estela de su logo, un signo de interrogación si la escena es una duda). Si no puedes
+  decir en una frase de dónde sale, quítalo.
+- **De una referencia se copia el ritmo, la luz y la mecánica, no sus objetos.** Un recuadro de selección con esquinas sólo tiene sentido si se
+  habla de un programa de diseño; triángulos de alambre flotando no dicen nada.
+- Unos 5, de tamaños distintos, al fondo, casi del color del fondo y fuera del texto; no decenas.
+
 ## Nada tapado (error, no aviso)
 
 Marca al protagonista de cada escena con `data-role="hero"` y el fondo y la decoración con `data-role="bg"`.
@@ -68,3 +76,18 @@ mitad de abajo vacía ni todo apretado arriba.
   `frames` saca un cuadro en cada mitad (`frames/cortinillas/`) y falla con franja cian si una esquina queda al
   aire. Sólo cuenta lo que pinta (fondo, imagen o forma SVG con relleno): un contenedor transparente no tapa.
   Las franjas sesgadas se pasan del cuadro (más largas que 1920 y más allá de los bordes).
+
+### Otra salida: la cámara atraviesa una letra
+
+En vez de cortinilla, la cámara cruza un hueco de la escena (la «o» del título, una ventana, un aro) y **la escena siguiente ya está viva
+detrás** desde antes de cruzar. Nunca escondas el corte tapando la pantalla con un objeto plano o quieto.
+
+- **Zoom parejo:** cada cuadro multiplica la escala, no le suma. `distancia = d0 / Math.exp(u ** 1.8 * Math.log(45))`, con `u` de 0 a 1 en
+  ~0.56 s. Con una curva normal, el cruce entero cae en un solo cuadro.
+- **La letra se ve lisa y nítida de cerca:** curvas con muchos segmentos, normales suaves (`ref/3d.md`) y obturador corto en el cruce (0.011 s,
+  la mitad de lo normal). Se endereza hacia la cámara antes de llegar y su hueco se centra antes de la mitad del avance.
+- **El hueco tiene hondura:** luz al centro que cae a la oscuridad de la escena que entra, del tamaño del hueco y creciendo con él.
+- **Lo siguiente sale del fondo:** su primer objeto aparece ~0.1 s antes de terminar el cruce, viene de lejos con el mismo impulso y se asienta.
+  No lo dibujes chiquito dentro del hueco: parece calcomanía.
+- Texto HTML, piezas 3D y escena de atrás usan **la misma cámara**; la de atrás sigue creciendo al cruzar y frena en ~0.3 s.
+- Sin `data-role="wipe"`, `frames` no mide este cambio: pide cuadros seguidos de todo el cruce y comprueba tú los 2.5 s quietos de antes.

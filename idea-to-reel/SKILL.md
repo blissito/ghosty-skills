@@ -28,11 +28,11 @@ nube de Ghosty con `ghosty video`. Nada se publica sin la persona.
 `$SK` es la carpeta de esta skill (donde está este SKILL.md). Los comandos se corren **dentro de la carpeta
 del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 
-- `ref/guion.md`: historia, reglas de guion, texto dictado y duración (pasos 2 y 3)
-- `ref/estilo.md`: estilos, reglas visuales, colocación, zonas seguras, cortinillas (paso 5)
-- `ref/voz.md`: voces, velocidad, subtítulos, música y mezcla (pasos 4, 6 y 7)
-- `ref/interfaz.md`: **mostrar una app, sitio o sistema**: pantallas reales, tarjetas que nacen del clic, mano y luz (paso 5)
-- `ref/3d.md`: escenas 3D con `scene.py` (Blender 5.3), texto 3D legible, ropa y tela (algodón), cámara continua y pruebas baratas, logo y sombras
+- `ref/guion.md`: historia, **acuerdos con la persona (`ACUERDOS.md`, se lee antes de cada cambio)**, texto dictado y duración (pasos 2 y 3)
+- `ref/estilo.md`: estilos, reglas visuales, adornos, colocación, zonas seguras, cortinillas y cruce por una letra (paso 5)
+- `ref/voz.md`: voces, plática de dos, subtítulos, música, efectos y mezcla (pasos 4, 6 y 7)
+- `ref/interfaz.md`: **mostrar una app, sitio o sistema**: pantallas reales, tarjetas que nacen del clic, resortes, manita y luz (paso 5)
+- `ref/3d.md`: escenas 3D con `scene.py` (Blender 5.3) o three.js: modelos con licencia, letras, golpes, mensajes, ropa y tela, cámara, pruebas baratas, logo y sombras
 - `tools/parpadeo.py`: busca cuadros sueltos (parpadeos de un cuadro) en el video final
 - `ref/datos.md`: **carrera de datos** (line/bar chart race: ventas, usuarios, PIB o rankings que corren en el
   tiempo) con `templates/datos/`. Sólo datos reales con fuente en pantalla; sin datos verificables, díselo a la persona
@@ -178,4 +178,5 @@ YouTube) con las fuentes y el crédito de la música.
 - Publicar sin el sí de la persona, o sin el crédito de la música CC BY.
 - Inventar datos o citar fuentes que no se leyeron.
 - Copiar la marca, personajes o el look de otro creador; el reel es de quien lo pide.
+- Quitar o rediseñar algo ya acordado sin preguntar antes.
 - Renderizar, mezclar o instalar fuera de `ghosty video`.
