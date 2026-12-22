@@ -157,7 +157,8 @@ exigen el último ✓ de `frames` sobre el proyecto tal como está. Revisa la li
 ## 6. Música y efectos
 
 Música instrumental en `music/bed.mp3`: lo más directo es `ghosty video music` (original, sin crédito ni cuota); también sirve una
-pista con licencia (CC BY con crédito). Efectos en `sfx/`. Cama calma,
+pista con licencia (CC BY con crédito). Si la historia va de un problema a su solución, `--drop <segundo de la solución>`
+contiene la música hasta ahí y la suelta con su golpe (`ref/voz.md`). Efectos en `sfx/`. Cama calma,
 un efecto por animación, sin repetir el mismo dos veces seguidas (`ref/voz.md`). La cama **nunca** va como
 `<audio>` en el HTML: la mezcla la hace el render.
 

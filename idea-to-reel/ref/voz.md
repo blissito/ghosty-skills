@@ -77,6 +77,14 @@ escribe tú el `score.gen.js` (sin la primera línea de comentario, para que `vo
   fondo), `drive` (lanzamiento, tecnología), `cinematic` (historia, logo), `dark` (tensión), `playful` (humor). En `--hits` van
   los 1 a 4 segundos que importan (revelación, logo), no todas las animaciones. Corre después de fijar la duración; si la
   composición cambia de largo, córrelo otra vez. `--seed 2` da otra versión. No puedes oírla: entrega dos y que elija la persona.
+- **Problema → solución: `--drop <segundo>`.** `ghosty video music . --style drive --drop 8.7` deja la misma canción contenida (lejana, sin
+  resolver) hasta ese segundo y la suelta ahí con su golpe. Con una pista de la persona: `--bed cancion.mp3 --drop 8.7`; si avisa que no
+  halla un golpe claro, dale el segundo de la canción con `--bed-hit 14.9`. Necesita ffmpeg en la computadora.
+  - **Cuándo sí:** el guion tiene un solo giro claro. El segundo es el de la palabra clave o el producto, sacado de `voice/voz.json` ya
+    final; si la voz cambia, córrelo otra vez. **Cuándo no:** listas, tutoriales o videos sin giro; ahí van `--hits` o nada.
+  - **La duda se cuenta con la MISMA pieza, apagada y luego abierta.** No pongas otra música para el problema: un piano salteado sonó a
+    suspenso de caricatura y se descartó. La tensión sale de lo que falta (agudos, bombo, resolución), no de notas «de misterio».
+  - Mira en la respuesta `drop`: `measured` a menos de 0.04 s de lo pedido y `afterDb` unos 8 dB arriba de `beforeDb`.
 - O busca una ya hecha: `ghosty media search "cálida, sin voz" --kind music` y úsala con `--bed media:<id>@0`.
 - Si traes la tuya: **instrumental** con licencia clara (CC BY con crédito en `music/bed.credit.txt`, CC0 o propia) en
   `music/bed.mp3`, tan larga como el reel. Cama **calma** para voz que explica; nada de covers ni remixes.
