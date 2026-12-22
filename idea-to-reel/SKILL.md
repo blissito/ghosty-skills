@@ -62,6 +62,7 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 
 - **Cada comando regresa en menos de 100 s.** Si el trabajo sigue, sale con código **75** y dice
   `Sigue: ghosty video wait <id>`: corre ese comando (las veces que haga falta). Nunca uses `sleep` ni un bucle propio.
+  Con `--notify` (staff), la persona recibe además un aviso en su teléfono al terminar.
 - **Códigos de salida**: `0` listo · `2` uso · `3` sin sesión (`ghosty login`) · `10` el proyecto no pasa las
   comprobaciones (corrige y repite) · `11` los cuadros no pasan o cambió el proyecto (corre `frames`) · `12` cuota o
   cuenta sin acceso (**avisa a la persona y detente**) · `13` el trabajo falló (no consumió; si es de la escena,
