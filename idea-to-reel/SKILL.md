@@ -131,7 +131,8 @@ Enseña `STORY.md` + `FUENTES.md` y espera el sí.
 `ghosty video voice` dice cada frase literal de la tabla en el segundo de su beat (voz de la casa, español de
 México) y escribe `voice/voz.wav`, `voice/voz.json` (inicio y fin reales de cada frase) y `score.gen.js`
 (`window.SCORE`: escenas, subtítulos y un cue por palabra `T["<beat>_<palabra>"]`, estimados a partir de la voz).
-Si avisa que una frase no cabe en su beat, recorta texto o alarga el beat y repite.
+Si avisa que una frase no cabe en su beat, recorta texto o alarga el beat y repite. Si platican **dos personas**, agrega la
+columna «Quién» y todo sale en una sola toma (`ref/voz.md`, «Plática de dos»).
 
 ## 5. Escenas, cuadros y arranque → **aprobación 2**
 
