@@ -36,13 +36,33 @@ porque adivina la palabra: usa uno que escriba lo que suena y revisa también la
 ### Plática de dos
 
 - **Sólo dos voces en todo el video**, y cada una suena igual de principio a fin: quienes platican son también quienes presentan y cierran.
-- **Se graba en UNA sola toma con un modelo multihablante**: todos los turnos en una petición, cada uno con su hablante y **el mismo texto de
-  estilo**. Frase por frase, cada una parece de otra persona. Luego se corta en los silencios, se empareja el volumen y cada turno va a su segundo.
-- `ghosty video voice` graba frase por frase, así que no sirve para esto: díselo a la persona. Si te da la toma, déjala montada en
-  `voice/voz.wav` (el render la usa sola) y escribe tú `score.gen.js`.
-- **La frase clave lleva intención**: al estilo común se le suma sólo en ese turno («seguro, baja el ritmo y remata el nombre»), y se graba
-  otra vez la plática entera con las mismas dos voces para sacar de ahí esa frase.
-- **La marca se escribe como suena** en el texto que se graba (en `lexicon.json` si usas `voice`); en pantalla va bien escrita.
+- **Se graba en UNA sola toma**: frase por frase, cada una parece de otra persona. `ghosty video voice` lo hace solo cuando la tabla de
+  `STORY.md` trae la columna **«Quién»** con dos nombres. Cada renglón es un turno y puede haber varios por escena:
+
+  ```md
+  Voz pedida por la persona: dos amigos que platican
+  Estilo de la plática: dos amigos mexicanos de 28 años platican relajados después de jugar; voces cálidas y cercanas
+
+  | Personaje | Voz | Nota |
+  |---|---|---|
+  | Luis | mx_bruno | seguro |
+  | Ana | mx_lucia | alegre |
+
+  | Beat | Tiempo | Lo que se ve | Quién | Intención | Frase literal |
+  |---|---|---|---|---|---|
+  | t1 | 0–3 s | la cancha | Luis | | ¿Cómo quedó el partido? |
+  | t2 | 3–5 s | la cancha | Ana | | Ya ni me acuerdo. |
+  | t3 | 5–8 s | el logo | Luis | seguro, remata con orgullo el nombre | Para eso está Smatch. |
+  ```
+
+- Las dos voces son de las que interpretan (`mx_…`, plan de pago) y distintas entre sí. «Estilo de la plática» es el mismo para todos los turnos.
+- **La frase clave lleva intención**: escríbela en la columna «Intención» («seguro, baja el ritmo y remata el nombre»). Sólo cambia ese turno.
+- El servicio separa la toma y **comprueba que haya un turno por frase, en orden y con su texto**. Si no cuadra graba otra, hasta tres. Si ninguna
+  sirve, falla y dice qué frase: usa `--seed 2` o escribe esa palabra como suena en `lexicon.json`. Nunca montes una toma que no pasó.
+- **La marca se escribe como suena en `lexicon.json`** (`{"Smatch": "Esmach"}`); en `STORY.md` y en pantalla va bien escrita.
+- ¿No convence cómo suena? `ghosty video voice . --seed 2` graba otra toma completa; el mismo número devuelve la misma.
+- Sale en **borrador**. Con el guion aprobado, `ghosty video voice . --final` graba la versión buena: es otra toma, así que pide que la escuchen
+  completa. Que cada frase salga con la voz de su personaje se comprueba sólo en parte (tonos muy distintos): eso también se escucha.
 
 ## Karaoke
 
