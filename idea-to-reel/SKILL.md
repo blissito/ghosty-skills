@@ -28,7 +28,7 @@ nube de Ghosty con `ghosty video`. Nada se publica sin la persona.
 `$SK` es la carpeta de esta skill (donde está este SKILL.md). Los comandos se corren **dentro de la carpeta
 del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 
-- `ref/guion.md`: historia, **acuerdos con la persona (`ACUERDOS.md`, se lee antes de cada cambio)**, texto dictado y duración (pasos 2 y 3)
+- `ref/guion.md`: público, idea y sus pruebas, clonar un video, **acuerdos con la persona (`ACUERDOS.md`, se lee antes de cada cambio)**, texto dictado y duración (pasos 2 y 3)
 - `ref/estilo.md`: estilos, reglas visuales, adornos, colocación, zonas seguras, cortinillas y cruce por una letra (paso 5)
 - `ref/voz.md`: voces, plática de dos, subtítulos, música, efectos y mezcla (pasos 4, 6 y 7)
 - `ref/interfaz.md`: **mostrar una app, sitio o sistema**: pantallas reales, tarjetas que nacen del clic, resortes, manita y luz (paso 5)
@@ -82,7 +82,8 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 
 ## Las 3 aprobaciones
 
-1. **Guion** (paso 3): `STORY.md` + `FUENTES.md`. Sin el sí no hay voz, HTML, cuadros ni render. Con el sí, agrega
+1. **Guion** (paso 3): primero la idea en 2–4 renglones (paso 2); con su sí, `STORY.md` + `FUENTES.md`. Sin el sí al
+   guion no hay voz, HTML, cuadros ni render. Con el sí, agrega
    arriba `Aprobado por la persona: <fecha> «<lo que respondió, literal>»` (`ghosty video` lo exige).
 2. **Arranque** (paso 5): antes de pedirla, revisa tú los cuadros con la **lista del 10/10** y corrige. Luego manda:
    «Esto es el arranque: los primeros 3 s con voz y música. La hoja son N cuadros del video completo. ¿Va así?»,
@@ -115,14 +116,16 @@ ghosty video doctor --json         # sesión, acceso y cuota; exit 3 = ghosty lo
 montada; para otra marca agrega `--no-ghosty` (`index.html` con GSAP y fuentes **locales** en `assets/`: nunca un CDN, el render no tiene internet). Elige el
 estilo con la persona (`$SK/templates/estilos/ESTILOS.md`, `ref/estilo.md`).
 
-## 2. Investigar con fuente
+## 2. Público, evidencia e idea → **el sí a la idea**
 
-Busca los datos en la web antes de escribir. Cada número o afirmación va con su fila en `FUENTES.md`. Lo que no
-tenga fuente no entra al guion. Nunca de memoria.
+Antes de la tabla decide **para quién es, qué debe pensar o hacer al terminar y por qué le importa**. Busca en la web
+qué está haciendo ya la gente (casos reales con liga) y saca la idea de ahí. Mándala en 2–4 renglones y espera el sí;
+sus pruebas, y qué hacer si piden **clonar un video**, están en `ref/guion.md`.
+Cada número o afirmación va con su fila en `FUENTES.md`. Lo que no tenga fuente no entra al guion. Nunca de memoria.
 
 ## 3. Guion → **aprobación 1**
 
-`STORY.md` con las 3 líneas (abre · cierra · se lleva) y la tabla de beats (beat · tiempo `0–3 s` · lo que se ve ·
+Con la idea aprobada: `STORY.md` con la idea, las 3 líneas (abre · cierra · se lleva) y la tabla de beats (beat · tiempo `0–3 s` · lo que se ve ·
 «armado hasta» · «quieta hasta» · frase literal en la última columna). Reglas en `ref/guion.md`. **30–60 s, máximo
 6 beats en 30 s (8 en 45, 10 en 60)**, ≥ 2.5 s entre «armado hasta» y «quieta hasta», el dato más fuerte antes del
 segundo 3. Voz `em_santa` es-419 salvo que la persona pida otra (`Voz pedida por la persona: …`). En la frase
