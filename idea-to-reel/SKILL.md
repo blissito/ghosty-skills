@@ -46,11 +46,14 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 | `ghosty video voice` | `voice/voz.wav`, `voice/voz.json` y `score.gen.js` desde `STORY.md` | frases de voz |
 | `ghosty video music . --style warm --hits 4.2,9.8` | música instrumental original de la duración del reel → `music/bed.mp3` | nada |
 | `ghosty video catalog ls` · `catalog add <nombre> .` | piezas de la casa ya probadas en los tres formatos (cortinillas, entradas, fondos); `add` la deja en `updates/<nombre>@<versión>/` y fija esa versión en `updates.lock.json` | nada |
+| `ghosty video catalog models <texto>` · `catalog add <fuente>:<modelo> .` · `catalog lighten <archivo.glb> .` | objetos 3D con licencia clara (busca en inglés), ya ligeros en `assets/` y con su crédito en `FUENTES.md` | nada |
 | `ghosty video frames . 0,4.2,9.8` | PNG de esos segundos en `frames/` con la comprobación de colocación y cortinillas (≈10 s) | nada |
 | `ghosty video preview . 3` | los primeros 3 s con voz y música → `renders/arranque.mp4` | 1 vista previa |
 | `ghosty video farm 3d/intro scene.py --from 1 --to 150` | escena 3D → `renders/intro.mp4` | cuadros 3D |
+| `ghosty video farm 3d/intro scene.py --at 1,45,90` | esos cuadros sueltos en PNG, para revisar antes de la toma completa | cuadros 3D |
 | `ghosty video render . "qué es"` | el video final con la mezcla de la casa → `renders/final.mp4` | 1 video final |
 | `ghosty video quick .` | atajo: renderiza un video ya armado, sin `STORY.md` ni comprobaciones → `renders/quick.mp4`. Para pruebas o videos que no nacieron con esta skill; un reel nuevo sigue el flujo completo | 1 video final |
+| `ghosty video quick . --from 12.5 --to 14.9` | sólo ese tramo, con su audio: para revisar un arreglo sin rendir todo | 1 vista previa (más de 15 s: 1 video final) |
 | `ghosty video render . "…" --light` | además del video, una copia de menos de 10 MB (`-ligero.mp4`) para WhatsApp o correo. De un archivo que ya existe: `ghosty video light final.mp4` |
 | `ghosty video wait <jobId>` · `resume` · `status <jobId>` · `cancel <jobId>` | seguir, retomar, ver o cancelar un trabajo | nada |
 | `ghosty video quota` · `ls` | lo que queda del proyecto · los trabajos | nada |
@@ -60,7 +63,8 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 - **Códigos de salida**: `0` listo · `2` uso · `3` sin sesión (`ghosty login`) · `10` el proyecto no pasa las
   comprobaciones (corrige y repite) · `11` los cuadros no pasan o cambió el proyecto (corre `frames`) · `12` cuota o
   cuenta sin acceso (**avisa a la persona y detente**) · `13` el trabajo falló (no consumió; si es de la escena,
-  corrígela) · `14` cancelado · `15` el video salió pero la verificación encontró problemas · `75` sigue corriendo.
+  corrígela) · `14` cancelado · `15` el video salió pero la verificación encontró problemas · `16` ya hay otro trabajo tuyo en curso y el
+  tuyo NO salió (`busyJob` es de otro video: no lo bajes; repite al terminar) · `75` sigue corriendo.
 - **`--dry-run`** en `frames`, `preview`, `render`, `farm` y `voice` dice qué subiría y qué consumiría, sin gastar.
 - Repetir el mismo comando sin cambiar el proyecto **no lanza otro trabajo** (devuelve el mismo); `--force` sí.
 - Un trabajo fallido o cancelado **no consume cuota**. La cuota es por proyecto de reel (una carpeta = un proyecto).
