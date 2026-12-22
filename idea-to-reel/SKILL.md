@@ -56,6 +56,7 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 | `ghosty video quick . --from 12.5 --to 14.9` | sólo ese tramo, con su audio: para revisar un arreglo sin rendir todo | 1 vista previa (más de 15 s: 1 video final) |
 | `ghosty video render . "…" --light` | además del video, una copia de menos de 10 MB (`-ligero.mp4`) para WhatsApp o correo. De un archivo que ya existe: `ghosty video light final.mp4` |
 | `ghosty video sheet renders/final.mp4` | una imagen con cuadros rotulados del video ya hecho (portada, cambios de escena, reparto y último; o `--at 0,1.1,8.7`) y sus medidas: duración, LUFS, pico, tramos negros o congelados. **Mírala antes de entregar** y atiende los avisos. Necesita ffmpeg en la computadora; si no está, sigue sin ella | nada |
+| `ghosty video remix final.mp4 --bed music/otra.mp3 --voice voice/voz.wav --sfx sfx/pop.mp3@1.2` | otra música, voz o efectos sobre un video ya rendido, sin volver a rendir la imagen → `final-remix.mp4` (en tu computadora, con ffmpeg). Reemplaza todo el sonido: pasa también las pistas que quieras conservar. `--bed-from 42.5` arranca la canción en ese segundo | nada |
 | `ghosty video wait <jobId>` · `resume` · `status <jobId>` · `cancel <jobId>` | seguir, retomar, ver o cancelar un trabajo | nada |
 | `ghosty video quota` · `ls` | lo que queda del proyecto · los trabajos | nada |
 
