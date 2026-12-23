@@ -54,6 +54,8 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 | `ghosty video render . "qué es"` | el video final con la mezcla de la casa → `renders/final.mp4` | 1 video final |
 | `ghosty video quick .` | atajo: renderiza un video ya armado, sin `STORY.md` ni comprobaciones → `renders/quick.mp4`. Para pruebas o videos que no nacieron con esta skill; un reel nuevo sigue el flujo completo | 1 video final |
 | `ghosty video quick . --from 12.5 --to 14.9` | sólo ese tramo, con su audio: para revisar un arreglo sin rendir todo | 1 vista previa (más de 15 s: 1 video final) |
+| `ghosty video quick . --split 6 --light --max-wait 3600` | el video completo en 6 tramos a la vez, unidos en `renders/quick.mp4` (necesita ffmpeg); si se corta, repetir el comando lo retoma. Sirve en cuentas con varios trabajos a la vez | cada tramo, como `--from/--to` |
+| `ghosty video frames . 0,4.2 --clean` | los mismos cuadros sin marcas, para enseñarlos; no cuenta como comprobación | nada |
 | `ghosty video render . "…" --light` | además del video, una copia de menos de 10 MB (`-ligero.mp4`) para WhatsApp o correo. De un archivo que ya existe: `ghosty video light final.mp4` |
 | `ghosty video sheet renders/final.mp4` | una imagen con cuadros rotulados del video ya hecho (portada, cambios de escena, reparto y último; o `--at 0,1.1,8.7`) y sus medidas: duración, LUFS, pico, tramos negros o congelados. **Mírala antes de entregar** y atiende los avisos. Necesita ffmpeg en la computadora; si no está, sigue sin ella | nada |
 | `ghosty video remix final.mp4 --bed music/otra.mp3 --voice voice/voz.wav --sfx sfx/pop.mp3@1.2` | otra música, voz o efectos sobre un video ya rendido, sin volver a rendir la imagen → `final-remix.mp4` (en tu computadora, con ffmpeg). Reemplaza todo el sonido: pasa también las pistas que quieras conservar. `--bed-from 42.5` arranca la canción en ese segundo | nada |
@@ -66,8 +68,8 @@ del reel**. El detalle vive en `$SK/ref/`; lee sólo el que toque:
 - **Códigos de salida**: `0` listo · `2` uso · `3` sin sesión (`ghosty login`) · `10` el proyecto no pasa las
   comprobaciones (corrige y repite) · `11` los cuadros no pasan o cambió el proyecto (corre `frames`) · `12` cuota o
   cuenta sin acceso (**avisa a la persona y detente**) · `13` el trabajo falló (no consumió; si es de la escena,
-  corrígela) · `14` cancelado · `15` el video salió pero la verificación encontró problemas · `16` ya hay otro trabajo tuyo en curso y el
-  tuyo NO salió (`busyJob` es de otro video: no lo bajes; repite al terminar) · `75` sigue corriendo.
+  corrígela) · `14` cancelado · `15` el video salió pero la verificación encontró problemas · `16` ya hay otro trabajo tuyo en curso, el
+  tuyo hizo fila hasta `--max-wait` y NO salió (`busyJob` es de otro video: no lo bajes; repite el comando) · `75` sigue corriendo.
 - **`--dry-run`** en `frames`, `preview`, `render`, `farm` y `voice` dice qué subiría y qué consumiría, sin gastar.
 - Repetir el mismo comando sin cambiar el proyecto **no lanza otro trabajo** (devuelve el mismo); `--force` sí.
 - Un trabajo fallido o cancelado **no consume cuota**. La cuota es por proyecto de reel (una carpeta = un proyecto).
