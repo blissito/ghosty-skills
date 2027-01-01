@@ -17,6 +17,7 @@ npx skills add https://ghosty.studio
 | `ghosty-recipe` | write or review an agent recipe (`.recipe.yaml`) to upload in the creator |
 | `ghosty-factory` | prepare a repo for the Ghosty Software Factory: `AGENTS.md`, the `docs/agents/` knowledge base, `.ghosty/factory.md` (agent and model per role) |
 | `ghosty-browser` | drive the user's own Chrome (their open sessions) through the Ghosty for Chrome extension: setup, the `bt_` token, `/api/browser/call` and how to click without stale refs |
+| `yivi-prompts` | write a great prompt for Yivi, the Ghosty Video agent (video.ghosty.studio): brief, change request or bug report. In Spanish. The source lives in the Ghosty Video repo (`skills/yivi-prompts/`); do not edit it here |
 
 This directory is mirrored from `public/skills/` in
 [blissito/ghosty-studio](https://github.com/blissito/ghosty-studio). Docs: https://www.ghosty.studio/docs/configurar
